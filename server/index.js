@@ -7,6 +7,12 @@ const PORT = 5000
 app.use(cors())
 app.use(express.json())
 
+app.post('/api/postcode', (req, res) => {
+    const { postcode } = req.body
+    console.log('Received postcode:', postcode)
+    res.json({ received: postcode })
+})
+
 app.get('/health', (req, res) =>{
     res.json({ status: 'ok' })
 })
